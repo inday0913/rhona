@@ -728,6 +728,270 @@
     .project-category { color: var(--primary); font-size: .72rem; font-weight: 900; letter-spacing:.07em; text-transform:uppercase; }
     .project-body h3 { margin: 7px 0 8px; font-size: 1.25rem; }
     .project-body p { color: var(--muted); font-size:.91rem; min-height:72px; }
+    .firetrack-showcase {
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      overflow: hidden;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+    .firetrack-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(300px, .92fr);
+      gap: 44px;
+      align-items: center;
+      padding: 48px;
+      background:
+        radial-gradient(circle at 86% 10%, rgba(249,115,22,.16), transparent 24%),
+        linear-gradient(135deg, rgba(11,18,32,.98), rgba(18,31,49,.96));
+      color: #f8fafc;
+    }
+    [data-theme="dark"] .firetrack-hero {
+      background:
+        radial-gradient(circle at 86% 10%, rgba(249,115,22,.2), transparent 24%),
+        linear-gradient(135deg, #080c14, #111a28);
+    }
+    .firetrack-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #fdba74;
+      font-size: .72rem;
+      font-weight: 900;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .firetrack-kicker::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #f97316;
+      box-shadow: 0 0 0 5px rgba(249,115,22,.12);
+    }
+    .firetrack-hero h3 {
+      margin: 13px 0 12px;
+      font-size: clamp(2.25rem, 5vw, 4.25rem);
+      line-height: .96;
+      letter-spacing: -.055em;
+    }
+    .firetrack-hero .firetrack-description {
+      max-width: 650px;
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 1rem;
+    }
+    .firetrack-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 22px 0 26px;
+    }
+    .firetrack-meta span {
+      padding: 7px 10px;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 999px;
+      background: rgba(255,255,255,.055);
+      color: #e2e8f0;
+      font-size: .72rem;
+      font-weight: 800;
+    }
+    .firetrack-actions { display:flex; flex-wrap:wrap; gap:10px; }
+    .btn-fire {
+      background: linear-gradient(135deg,#f97316,#dc2626);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 14px 34px rgba(220,38,38,.22);
+    }
+    .btn-fire:hover { border-color: transparent; box-shadow: 0 18px 38px rgba(220,38,38,.32); }
+    .btn-dark { background: rgba(255,255,255,.08); color:#fff; border-color:rgba(255,255,255,.16); }
+    .firetrack-emblem {
+      position: relative;
+      min-height: 260px;
+      display: grid;
+      place-items: center;
+      overflow:hidden;
+    }
+    .firetrack-emblem::before,
+    .firetrack-emblem::after {
+      content:"";
+      position:absolute;
+      border-radius:50%;
+      border:1px solid rgba(249,115,22,.24);
+      animation: firePulse 5s ease-in-out infinite;
+    }
+    .firetrack-emblem::before { width:250px;height:250px; }
+    .firetrack-emblem::after { width:190px;height:190px; animation-delay:-2s; }
+    @keyframes firePulse { 50% { transform:scale(1.07); opacity:.58; } }
+    .emblem-core {
+      position:relative;
+      z-index:2;
+      width:132px;height:132px;
+      display:grid;place-items:center;
+      border-radius:32px;
+      background:linear-gradient(145deg,#fb923c,#dc2626);
+      box-shadow:0 28px 60px rgba(220,38,38,.28);
+      transform:rotate(-4deg);
+      animation: emblemFloat 6s ease-in-out infinite;
+    }
+    @keyframes emblemFloat { 50% { transform:rotate(2deg) translateY(-8px); } }
+    .emblem-core svg { width:64px;height:64px;fill:none;stroke:#fff;stroke-width:1.6; }
+    .preview-section { padding: 40px 48px 48px; }
+    .preview-heading { display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:18px; }
+    .preview-heading h4 { margin:0;font-size:1.35rem; }
+    .preview-heading p { margin:5px 0 0;color:var(--muted);font-size:.88rem; }
+    .preview-actions { display:flex;gap:8px; }
+    .preview-actions .btn { min-height:42px;padding:10px 14px;font-size:.82rem; }
+    .browser-preview {
+      position:relative;
+      height:min(620px,68vw);
+      min-height:390px;
+      overflow:hidden;
+      border:1px solid var(--line);
+      border-radius:18px;
+      background:#0b1220;
+      box-shadow:0 22px 54px rgba(15,23,42,.14);
+    }
+    .browser-toolbar {
+      height:48px;
+      display:flex;
+      align-items:center;
+      gap:12px;
+      padding:0 14px;
+      border-bottom:1px solid #e2e8f0;
+      background:#f8fafc;
+    }
+    .browser-dots { display:flex;gap:6px; }
+    .browser-dots i { width:9px;height:9px;border-radius:50%;background:#cbd5e1; }
+    .browser-dots i:nth-child(1){background:#fb7185}.browser-dots i:nth-child(2){background:#fbbf24}.browser-dots i:nth-child(3){background:#34d399}
+    .browser-address {
+      flex:1;
+      min-width:0;
+      height:30px;
+      display:flex;
+      align-items:center;
+      gap:7px;
+      overflow:hidden;
+      border:1px solid #e2e8f0;
+      border-radius:8px;
+      background:#fff;
+      color:#64748b;
+      font-size:.76rem;
+      padding:0 10px;
+      white-space:nowrap;
+      text-overflow:ellipsis;
+    }
+    .browser-address svg { width:13px;height:13px;fill:none;stroke:#22c55e;stroke-width:2;flex:none; }
+    .browser-preview iframe {
+      display:block;width:100%;height:calc(100% - 48px);border:0;background:#fff;
+    }
+    .preview-loading {
+      position:absolute;z-index:3;left:0;right:0;bottom:0;top:48px;
+      display:grid;place-items:center;
+      background:linear-gradient(135deg,#101827,#1b2638);
+      color:#e2e8f0;text-align:center;
+      transition:opacity .35s ease,visibility .35s ease;
+    }
+    .preview-loading.hidden { opacity:0;visibility:hidden;pointer-events:none; }
+    .preview-loading-inner { max-width:360px;padding:24px; }
+    .preview-spinner { width:42px;height:42px;margin:0 auto 14px;border:3px solid rgba(255,255,255,.12);border-top-color:#fb923c;border-radius:50%;animation:spin .8s linear infinite; }
+    @keyframes spin { to { transform:rotate(360deg); } }
+    .preview-fallback {
+      position:absolute;z-index:4;left:16px;right:16px;bottom:16px;
+      display:none;align-items:center;justify-content:space-between;gap:12px;
+      border:1px solid rgba(255,255,255,.14);border-radius:12px;
+      padding:10px 12px;background:rgba(15,23,42,.94);color:#fff;
+    }
+    .preview-fallback.visible { display:flex; }
+    .preview-fallback p { margin:0;font-size:.78rem;color:#cbd5e1; }
+    .preview-fallback .btn { min-height:38px;padding:8px 12px;font-size:.76rem; }
+    .firetrack-details {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:18px;
+      padding:0 48px 48px;
+    }
+    .feature-panel,.demo-note {
+      border:1px solid var(--line);border-radius:16px;background:var(--surface-2);padding:24px;
+    }
+    .feature-panel h4,.demo-note h4 { margin:0 0 14px;font-size:1.05rem; }
+    .feature-list { display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0;padding:0;list-style:none; }
+    .feature-list li { display:flex;gap:9px;align-items:flex-start;color:var(--muted);font-size:.86rem; }
+    .feature-list li::before { content:"";flex:none;width:7px;height:7px;margin-top:8px;border-radius:2px;background:#f97316;box-shadow:0 0 0 4px rgba(249,115,22,.1); }
+    .demo-note { border-left:3px solid #f97316; }
+    .demo-note p { margin:0;color:var(--muted);font-size:.86rem; }
+    .walkthrough {
+      margin-top:18px;
+      border:1px solid var(--line);
+      border-radius:24px;
+      background:var(--surface);
+      padding:40px 48px 48px;
+      box-shadow:var(--shadow);
+    }
+    .walkthrough-heading { text-align:center;margin-bottom:28px; }
+    .walkthrough-heading .eyebrow { margin-inline:auto; }
+    .walkthrough-heading h3 { margin:10px 0 7px;font-size:clamp(1.8rem,4vw,2.8rem);letter-spacing:-.035em; }
+    .walkthrough-heading p { max-width:620px;margin:0 auto;color:var(--muted); }
+    .walkthrough-tabs { display:flex;justify-content:center;gap:8px;margin-bottom:24px; }
+    .walkthrough-tab {
+      border:1px solid var(--line);border-radius:999px;background:var(--surface-2);color:var(--muted);
+      min-height:44px;padding:10px 16px;font-weight:800;font-size:.82rem;cursor:pointer;
+    }
+    .walkthrough-tab.active { border-color:rgba(249,115,22,.48);background:rgba(249,115,22,.1);color:#ea580c; }
+    .walkthrough-shell {
+      display:grid;grid-template-columns:minmax(260px,.78fr) minmax(0,1.22fr);gap:20px;
+      min-height:420px;
+    }
+    .walkthrough-copy {
+      border:1px solid var(--line);border-radius:18px;padding:28px;background:var(--surface-2);
+      display:flex;flex-direction:column;
+    }
+    .walkthrough-step-number { color:#ea580c;font-size:.74rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase; }
+    .walkthrough-copy h4 { margin:10px 0 10px;font-size:1.65rem;letter-spacing:-.02em; }
+    .walkthrough-copy p { margin:0;color:var(--muted); }
+    .walkthrough-note {
+      margin-top:auto;padding-top:18px;
+      color:var(--muted);font-size:.76rem;font-weight:700;
+    }
+    .walkthrough-stage {
+      position:relative;overflow:hidden;border-radius:18px;
+      background:linear-gradient(145deg,#111827,#1f2937);
+      min-height:420px;
+    }
+    .walkthrough-stage.changing .mock-screen { animation:screenChange .38s ease both; }
+    @keyframes screenChange { 0%{opacity:0;transform:translateY(12px) scale(.985)}100%{opacity:1;transform:none} }
+    .mock-screen {
+      position:absolute;inset:18px;border:1px solid rgba(255,255,255,.12);border-radius:12px;
+      background:#f8fafc;overflow:hidden;color:#0f172a;
+    }
+    .mock-screen-bar { height:38px;display:flex;align-items:center;justify-content:space-between;padding:0 13px;border-bottom:1px solid #e2e8f0;background:#fff;font-size:.68rem;font-weight:900; }
+    .mock-brand { color:#dc2626;letter-spacing:.08em; }
+    .mock-menu { display:flex;gap:5px; }.mock-menu i { width:24px;height:5px;border-radius:5px;background:#cbd5e1; }
+    .mock-screen-body { display:grid;grid-template-columns:170px 1fr;height:calc(100% - 38px); }
+    .mock-screen-side { border-right:1px solid #e2e8f0;background:#f1f5f9;padding:14px; }
+    .mock-screen-side i { display:block;height:8px;margin:0 0 13px;border-radius:5px;background:#cbd5e1; }
+    .mock-screen-main { padding:22px;background:linear-gradient(135deg,#fff,#fff7ed); }
+    .mock-screen-main h5 { margin:0 0 6px;font-size:.95rem; }
+    .mock-screen-main p { margin:0 0 16px;color:#64748b;font-size:.68rem; }
+    .mock-field { height:34px;margin:8px 0;border:1px solid #e2e8f0;border-radius:7px;background:#fff; }
+    .mock-field b { display:block;width:42%;height:7px;margin:12px;border-radius:7px;background:#94a3b8; }
+    .mock-map { height:150px;margin-top:12px;border-radius:10px;position:relative;overflow:hidden;background:linear-gradient(30deg,#dbeafe 25%,transparent 25%) 0 0/28px 28px,linear-gradient(150deg,#bbf7d0 25%,#fef3c7 25% 50%,#e0f2fe 50%); }
+    .mock-pin { position:absolute;left:52%;top:48%;width:18px;height:18px;border-radius:50% 50% 50% 0;background:#ef4444;transform:rotate(-45deg);box-shadow:0 5px 12px rgba(239,68,68,.35); }
+    .mock-pin::after { content:"";position:absolute;width:6px;height:6px;border-radius:50%;background:#fff;left:6px;top:6px; }
+    .highlight-ring {
+      position:absolute;z-index:3;width:94px;height:58px;border:2px solid #fb923c;border-radius:10px;
+      box-shadow:0 0 0 999px rgba(15,23,42,.22),0 0 20px rgba(249,115,22,.5);
+      left:58%;top:40%;animation:ringPulse 2.2s ease-in-out infinite;
+    }
+    @keyframes ringPulse { 50% { opacity:.62;transform:scale(1.04); } }
+    .walkthrough-controls { display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:22px; }
+    .walkthrough-progress { flex:1;margin:0 10px; }
+    .progress-track { height:5px;border-radius:999px;background:var(--surface-2);overflow:hidden; }
+    .progress-bar { height:100%;width:16.66%;border-radius:999px;background:linear-gradient(90deg,#f97316,#dc2626);transition:width .35s ease; }
+    .step-indicators { display:flex;justify-content:center;gap:7px;margin-top:10px; }
+    .step-dot { width:8px;height:8px;border:0;border-radius:50%;background:var(--line);padding:0;cursor:pointer;transition:.2s ease; }
+    .step-dot.active { width:24px;border-radius:999px;background:#f97316; }
+    .walkthrough-controls .btn { min-height:44px;padding:10px 14px; }
     .tags { display:flex; flex-wrap:wrap; gap:7px; margin:16px 0 20px; }
     .tag { border-radius:999px; padding:5px 9px; background:var(--surface-2); color:var(--muted); font-size:.72rem; font-weight:750; }
     .text-btn { border:0; background:transparent; color:var(--primary); padding:0; cursor:pointer; font-weight:850; display:inline-flex; align-items:center; gap:7px; }
@@ -826,6 +1090,10 @@
       .portrait-float { width:min(420px,100%); }
       .skills-grid { grid-template-columns:repeat(2,1fr); }
       .team-grid { grid-template-columns:repeat(2,1fr); }
+      .firetrack-hero { grid-template-columns:1fr 280px; padding:38px; }
+      .preview-section { padding:34px 38px 38px; }
+      .firetrack-details { padding:0 38px 38px; }
+      .walkthrough { padding:34px 38px 38px; }
     }
     @media (max-width: 760px) {
       :root { --header:64px; }
@@ -865,6 +1133,20 @@
       .ojt-band { padding:28px 22px; }
       .footer-row { align-items:flex-start; flex-direction:column; }
       .copyright { text-align:left; }
+      .firetrack-hero { grid-template-columns:1fr; padding:32px 24px; }
+      .firetrack-emblem { min-height:220px; }
+      .preview-section { padding:28px 24px 24px; }
+      .preview-heading { align-items:flex-start; flex-direction:column; }
+      .preview-actions { width:100%; }
+      .preview-actions .btn { flex:1;justify-content:center;text-align:center; }
+      .browser-preview { height:520px;min-height:520px; }
+      .firetrack-details { grid-template-columns:1fr;padding:0 24px 24px; }
+      .walkthrough { padding:30px 24px 24px; }
+      .walkthrough-shell { grid-template-columns:1fr; }
+      .walkthrough-copy { min-height:260px; }
+      .walkthrough-stage { min-height:360px; }
+      .mock-screen-body { grid-template-columns:120px 1fr; }
+      .preview-fallback { flex-direction:column;align-items:flex-start; }
     }
     @media (max-width: 520px) {
       .container { width:min(100% - 24px,1120px); }
@@ -885,6 +1167,32 @@
       .form-row { grid-template-columns:1fr; }
       .meta-row { align-items:flex-start; flex-direction:column; }
       .meta-row strong { text-align:left; }
+      .firetrack-hero { padding:28px 18px; }
+      .firetrack-hero h3 { font-size:2.65rem; }
+      .firetrack-actions { display:grid;grid-template-columns:1fr; }
+      .firetrack-actions .btn { width:100%;justify-content:center; }
+      .emblem-core { width:112px;height:112px;border-radius:28px; }
+      .firetrack-emblem::before { width:210px;height:210px; }
+      .firetrack-emblem::after { width:160px;height:160px; }
+      .preview-section { padding:24px 18px 18px; }
+      .preview-actions { flex-direction:column; }
+      .preview-actions .btn { width:100%; }
+      .browser-preview { height:430px;min-height:430px; }
+      .browser-address { font-size:.68rem; }
+      .firetrack-details { padding:0 18px 18px; }
+      .feature-list { grid-template-columns:1fr; }
+      .walkthrough { padding:28px 18px 18px; }
+      .walkthrough-tabs { flex-direction:column; }
+      .walkthrough-tab { width:100%; }
+      .walkthrough-copy { padding:22px;min-height:280px; }
+      .walkthrough-stage { min-height:330px; }
+      .mock-screen { inset:10px; }
+      .mock-screen-body { grid-template-columns:82px 1fr; }
+      .mock-screen-side { padding:10px; }
+      .mock-screen-main { padding:14px; }
+      .walkthrough-controls { gap:8px; }
+      .walkthrough-controls .btn { padding:9px 10px;font-size:.76rem; }
+      .walkthrough-progress { margin:0 2px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior:auto; }
@@ -1080,7 +1388,120 @@
     <section class="section" id="projects">
       <div class="container">
         <div class="section-heading reveal"><div class="eyebrow">Projects</div><h2>Selected Academic Projects</h2><p class="lead">Some of the projects I've worked on while exploring technology, solving problems, and developing my skills.</p></div>
-        <div class="project-grid" id="projectGrid"></div>
+        <article class="firetrack-showcase reveal" id="firetrack">
+          <div class="firetrack-hero">
+            <div>
+              <span class="firetrack-kicker">Featured Project</span>
+              <h3>FIRETRACK</h3>
+              <p class="firetrack-description">A community-based fire incident reporting and monitoring platform that helps residents share detailed reports, geotagged locations, and supporting evidence with authorized response personnel.</p>
+              <div class="firetrack-meta" aria-label="Project category and technologies">
+                <span>Web Application / PWA</span>
+                <span>HTML</span><span>CSS</span><span>JavaScript</span>
+                <span>Geolocation API</span><span>OpenStreetMap</span>
+              </div>
+              <div class="firetrack-actions">
+                <a class="btn btn-fire" href="https://firetracker-pink.vercel.app/" target="_blank" rel="noopener">Live Demo <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg></a>
+                <a class="btn btn-dark" href="#firetrack-walkthrough">Explore Walkthrough</a>
+              </div>
+            </div>
+            <div class="firetrack-emblem" aria-label="FIRETRACK emergency response symbol">
+              <div class="emblem-core">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c4 0 7-3 7-7 0-3-2-6-5-9-1 3-3 4-4 6-1-2-1-4-1-6-3 3-4 6-4 9 0 4 3 7 7 7Z"/><path d="M12 17c2 0 3-1 3-3 0-1-1-3-3-5-1 2-2 3-2 5 0 2 1 3 2 3Z"/></svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="preview-section">
+            <div class="preview-heading">
+              <div><h4>Live Website Preview</h4><p>Actual hosted FIRETRACK interface</p></div>
+              <div class="preview-actions">
+                <button class="btn btn-secondary" id="firetrackFullscreen" type="button">Fullscreen Preview</button>
+                <a class="btn" href="https://firetracker-pink.vercel.app/" target="_blank" rel="noopener">Open Live Website</a>
+              </div>
+            </div>
+            <div class="browser-preview" id="firetrackPreview">
+              <div class="browser-toolbar" aria-hidden="true">
+                <div class="browser-dots"><i></i><i></i><i></i></div>
+                <div class="browser-address">
+                  <svg viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3M6 10h12v11H6z"/></svg>
+                  firetracker-pink.vercel.app
+                </div>
+              </div>
+              <iframe id="firetrackIframe" title="Live FIRETRACK website preview" src="https://firetracker-pink.vercel.app/" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+              <div class="preview-loading" id="previewLoading" role="status" aria-live="polite">
+                <div class="preview-loading-inner"><div class="preview-spinner"></div><strong>Loading live FIRETRACK preview</strong></div>
+              </div>
+              <div class="preview-fallback" id="previewFallback">
+                <p>Preview unavailable in this browser. Open the live website instead.</p>
+                <a class="btn btn-fire" href="https://firetracker-pink.vercel.app/" target="_blank" rel="noopener">Open Live Website</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="firetrack-details">
+            <div class="feature-panel">
+              <h4>Project Features</h4>
+              <ul class="feature-list">
+                <li>Incident report form</li>
+                <li>Optional GPS geotagging</li>
+                <li>Manual address entry</li>
+                <li>Adjustable map pin</li>
+                <li>Photo and video evidence</li>
+                <li>Report reference tracking</li>
+                <li>Personnel authentication</li>
+                <li>Authorized status overview</li>
+              </ul>
+            </div>
+            <div class="demo-note">
+              <h4>Important Preview Note</h4>
+              <p>The currently hosted preview is frontend-only. Submitted reports are not delivered to or saved on a shared administrator server. Personnel features require authorized accounts and are not publicly accessible.</p>
+            </div>
+          </div>
+        </article>
+
+        <section class="walkthrough reveal" id="firetrack-walkthrough" aria-labelledby="walkthroughTitle">
+          <div class="walkthrough-heading">
+            <div class="eyebrow">Interactive Product Tour</div>
+            <h3 id="walkthroughTitle">Explore How FIRETRACK Works</h3>
+            <p>Follow the core reporting and response workflows in a clearly labeled illustrative walkthrough.</p>
+          </div>
+          <div class="walkthrough-tabs" role="tablist" aria-label="Walkthrough audience">
+            <button class="walkthrough-tab active" id="residentTab" type="button" role="tab" aria-selected="true" aria-controls="walkthroughPanel" data-category="resident">Resident / Reporter</button>
+            <button class="walkthrough-tab" id="personnelTab" type="button" role="tab" aria-selected="false" aria-controls="walkthroughPanel" data-category="personnel">Response Personnel</button>
+          </div>
+          <div class="walkthrough-shell" id="walkthroughPanel" role="tabpanel" aria-labelledby="residentTab">
+            <div class="walkthrough-copy">
+              <span class="walkthrough-step-number" id="walkthroughStepNumber">Step 1 of 6</span>
+              <h4 id="walkthroughStepTitle">Open FIRETRACK</h4>
+              <p id="walkthroughStepText">Use the homepage to understand the platform's purpose and immediately choose to report an incident or track an existing reference.</p>
+              <div class="walkthrough-note" id="walkthroughNote">Illustrative interface — not a live personnel screenshot</div>
+            </div>
+            <div class="walkthrough-stage" id="walkthroughStage" aria-label="Illustrative FIRETRACK walkthrough preview">
+              <div class="mock-screen">
+                <div class="mock-screen-bar"><span class="mock-brand">FIRETRACK</span><div class="mock-menu"><i></i><i></i><i></i></div></div>
+                <div class="mock-screen-body">
+                  <div class="mock-screen-side"><i></i><i></i><i></i><i></i></div>
+                  <div class="mock-screen-main" id="walkthroughMockMain">
+                    <h5>Community Incident Reporting</h5>
+                    <p>Illustrative step preview</p>
+                    <div class="mock-field"><b></b></div>
+                    <div class="mock-field"><b></b></div>
+                    <div class="mock-map"><span class="mock-pin"></span></div>
+                  </div>
+                </div>
+              </div>
+              <span class="highlight-ring" id="walkthroughHighlight"></span>
+            </div>
+          </div>
+          <div class="walkthrough-controls">
+            <button class="btn btn-secondary" id="walkthroughPrev" type="button">Previous</button>
+            <div class="walkthrough-progress" aria-label="Walkthrough progress">
+              <div class="progress-track"><div class="progress-bar" id="walkthroughProgress"></div></div>
+              <div class="step-indicators" id="stepIndicators" aria-label="Choose a walkthrough step"></div>
+            </div>
+            <button class="btn" id="walkthroughNext" type="button">Next</button>
+          </div>
+        </section>
       </div>
     </section>
 
@@ -1531,6 +1952,116 @@
       });
 
       document.getElementById("copyrightYear").textContent = new Date().getFullYear();
+
+      const firetrackIframe = document.getElementById("firetrackIframe");
+      const previewLoading = document.getElementById("previewLoading");
+      const previewFallback = document.getElementById("previewFallback");
+      if (firetrackIframe) {
+        let previewLoaded = false;
+        firetrackIframe.addEventListener("load", () => {
+          previewLoaded = true;
+          previewLoading.classList.add("hidden");
+          window.setTimeout(() => previewLoading.remove(), 400);
+        });
+        window.setTimeout(() => {
+          if (!previewLoaded) {
+            previewLoading.classList.add("hidden");
+            previewFallback.classList.add("visible");
+          }
+        }, 10000);
+      }
+
+      const firetrackFullscreen = document.getElementById("firetrackFullscreen");
+      const firetrackPreview = document.getElementById("firetrackPreview");
+      if (firetrackFullscreen && firetrackPreview) {
+        firetrackFullscreen.addEventListener("click", () => {
+          if (firetrackPreview.requestFullscreen) firetrackPreview.requestFullscreen();
+          else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+        });
+      }
+
+      const walkthroughSteps = {
+        resident: [
+          { title:"Open FIRETRACK", text:"Use the homepage to understand the platform's purpose and immediately choose to report an incident or track an existing reference.", note:"Illustrative homepage preview", ring:"58% 42%" },
+          { title:"Report a Fire Incident", text:"Start a report and provide an incident title, fire type, nearby landmark, and a clear description of what is happening.", note:"Illustrative reporting form", ring:"57% 46%" },
+          { title:"Set the Geotagged Location", text:"Allow GPS when appropriate or manually enter an address. Review the accuracy and adjust the map pin before submission.", note:"Illustrative map and location controls", ring:"62% 64%" },
+          { title:"Upload Supporting Evidence", text:"Optionally attach photos or videos that help personnel understand the incident. Evidence supports review but does not prove authenticity.", note:"Illustrative evidence upload area", ring:"63% 42%" },
+          { title:"Review and Submit", text:"Check the incident details, location, contact information, evidence, and recorded time before confirming submission.", note:"Illustrative report review", ring:"58% 48%" },
+          { title:"Track Your Report", text:"Use the unique reference number shown after successful receipt to check report progress. Offline drafts are not delivered or trackable.", note:"Illustrative reference tracking", ring:"57% 52%" }
+        ],
+        personnel: [
+          { title:"Personnel Login", text:"Authorized personnel use the personnel sign-in control and an account provisioned by the system administrator.", note:"Illustrative sign-in screen — no public credentials", ring:"57% 49%" },
+          { title:"Response Dashboard", text:"Personnel can review incident totals and report status categories such as submitted, verified, responding, and resolved.", note:"Illustrative dashboard overview", ring:"66% 44%" },
+          { title:"Review Incoming Reports", text:"Authorized personnel search or filter incoming reports, then open an incident to inspect submitted information.", note:"Illustrative incident list", ring:"65% 49%" },
+          { title:"View Incident Location", text:"Personnel inspect reported GPS coordinates and the incident map while considering location accuracy and evidence.", note:"Illustrative authorized incident map", ring:"62% 64%" },
+          { title:"Verify or Reject Reports", text:"An authorized verifier records a decision. Rejection requires a reason and is audit logged.", note:"Illustrative verification controls", ring:"61% 52%" },
+          { title:"Update Incident Status", text:"Personnel with the appropriate role manage reports through the permitted workflow while monitoring progress.", note:"Illustrative status workflow", ring:"64% 47%" }
+        ]
+      };
+      let walkthroughCategory = "resident";
+      let walkthroughIndex = 0;
+      const walkthroughTabs = Array.from(document.querySelectorAll(".walkthrough-tab"));
+      const walkthroughStepNumber = document.getElementById("walkthroughStepNumber");
+      const walkthroughStepTitle = document.getElementById("walkthroughStepTitle");
+      const walkthroughStepText = document.getElementById("walkthroughStepText");
+      const walkthroughNote = document.getElementById("walkthroughNote");
+      const walkthroughProgress = document.getElementById("walkthroughProgress");
+      const walkthroughStage = document.getElementById("walkthroughStage");
+      const walkthroughHighlight = document.getElementById("walkthroughHighlight");
+      const stepIndicators = document.getElementById("stepIndicators");
+      const walkthroughPrev = document.getElementById("walkthroughPrev");
+      const walkthroughNext = document.getElementById("walkthroughNext");
+      const walkthroughPanel = document.getElementById("walkthroughPanel");
+
+      function renderWalkthrough(animate = true) {
+        const steps = walkthroughSteps[walkthroughCategory];
+        const step = steps[walkthroughIndex];
+        walkthroughStepNumber.textContent = "Step " + (walkthroughIndex + 1) + " of " + steps.length;
+        walkthroughStepTitle.textContent = step.title;
+        walkthroughStepText.textContent = step.text;
+        walkthroughNote.textContent = step.note;
+        walkthroughProgress.style.width = ((walkthroughIndex + 1) / steps.length * 100) + "%";
+        walkthroughPrev.disabled = walkthroughIndex === 0;
+        walkthroughNext.textContent = walkthroughIndex === steps.length - 1 ? "Back to Start" : "Next";
+        const ringPosition = step.ring.split(" ");
+        walkthroughHighlight.style.left = ringPosition[0];
+        walkthroughHighlight.style.top = ringPosition[1];
+        if (animate) {
+          walkthroughStage.classList.remove("changing");
+          void walkthroughStage.offsetWidth;
+          walkthroughStage.classList.add("changing");
+        }
+        stepIndicators.innerHTML = "";
+        steps.forEach((unused, index) => {
+          const dot = document.createElement("button");
+          dot.type = "button";
+          dot.className = "step-dot" + (index === walkthroughIndex ? " active" : "");
+          dot.setAttribute("aria-label", "Go to step " + (index + 1));
+          dot.addEventListener("click", () => { walkthroughIndex = index; renderWalkthrough(); });
+          stepIndicators.appendChild(dot);
+        });
+      }
+
+      walkthroughTabs.forEach(tab => tab.addEventListener("click", () => {
+        walkthroughCategory = tab.dataset.category;
+        walkthroughIndex = 0;
+        walkthroughTabs.forEach(item => {
+          const active = item === tab;
+          item.classList.toggle("active", active);
+          item.setAttribute("aria-selected", String(active));
+        });
+        walkthroughPanel.setAttribute("aria-labelledby", tab.id);
+        renderWalkthrough();
+      }));
+      walkthroughPrev.addEventListener("click", () => {
+        if (walkthroughIndex > 0) { walkthroughIndex--; renderWalkthrough(); }
+      });
+      walkthroughNext.addEventListener("click", () => {
+        const last = walkthroughSteps[walkthroughCategory].length - 1;
+        walkthroughIndex = walkthroughIndex >= last ? 0 : walkthroughIndex + 1;
+        renderWalkthrough();
+      });
+      renderWalkthrough(false);
     })();
   </script>
 </body>
