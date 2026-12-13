@@ -474,7 +474,6 @@
       background: transparent;
       box-shadow: none; overflow: visible;
       transform-style: preserve-3d;
-      will-change: transform;
       transition: transform .35s cubic-bezier(.2,.8,.2,1);
     }
     .portrait-float {
@@ -608,7 +607,6 @@
     .marquee-track {
       display: flex;
       width: max-content;
-      will-change: transform;
       animation: marqueeLeft 38s linear infinite;
     }
     .marquee-row.reverse .marquee-track { animation-name: marqueeRight; animation-duration: 46s; }
@@ -617,6 +615,7 @@
     }
     .marquee-row:focus-visible .marquee-track,
     .marquee-row:active .marquee-track { animation-play-state: paused; }
+    .marquee-row:not(.in-view) .marquee-track { animation-play-state: paused; }
     .marquee-group {
       display: flex;
       flex: 0 0 auto;
@@ -897,13 +896,22 @@
     }
     @media (pointer: coarse), (max-width: 760px) {
       .cursor-glow { display:none; }
-      .particle:nth-of-type(n+4), .ambient-shape { display:none; }
-      .cosmic-cloud { width:110vw; height:62vw; filter:blur(24px); opacity:.04; }
-      .aurora-layer { opacity: .38; }
-      .aurora-layer::before, .aurora-layer::after { filter:blur(16px); animation-duration:52s; }
-      .shooting-star { height:1.5px; filter:drop-shadow(0 0 4px rgba(96,165,250,.5)); }
-      body::before { inset:-10%; animation-duration:30s; }
+      .particle, .ambient-shape, .ambient-orb, .ambient-beam, .cosmic-cloud,
+      .starfield.two, .aurora-layer.two { display:none; }
+      .starfield.one { animation:none; opacity:.24; }
+      .aurora-layer.one { opacity:.28; }
+      .aurora-layer.one::before { filter:blur(10px); animation-duration:78s; }
+      .aurora-layer.one::after { display:none; }
+      .shooting-star { height:1.5px; filter:none; }
+      body::before { inset:0; animation:none; }
       .portrait-float { animation-duration:8s; }
+      .header.scrolled { background:var(--bg); backdrop-filter:none; }
+      .reveal,
+      .reveal[data-reveal="left"],
+      .reveal[data-reveal="right"],
+      .reveal[data-reveal="scale"] { opacity:1; transform:none; transition:none; }
+      .stagger.visible > *,
+      .hero .reveal { animation:none; }
     }
   </style>
 </head>
@@ -1158,6 +1166,15 @@
       const reducedMotionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
       const compactViewport = window.matchMedia("(max-width: 760px), (pointer: coarse)");
       const localTime = document.getElementById("localTime");
+      const marqueeRows = techMarquees ? Array.from(techMarquees.querySelectorAll(".marquee-row")) : [];
+      if (techMarquees && "IntersectionObserver" in window) {
+        const marqueeObserver = new IntersectionObserver(entries => {
+          entries.forEach(entry => entry.target.classList.toggle("in-view", entry.isIntersecting));
+        }, { rootMargin: "80px 0px" });
+        marqueeRows.forEach(row => marqueeObserver.observe(row));
+      } else if (techMarquees) {
+        marqueeRows.forEach(row => row.classList.add("in-view"));
+      }
       const philippineTimeFormatter = new Intl.DateTimeFormat("en-US", {
         timeZone: "Asia/Manila",
         hour: "numeric",
@@ -1450,7 +1467,7 @@
       revealTargets.forEach((target, index) => {
         if (target.classList.contains("section-heading")) target.setAttribute("data-reveal", "scale");
       });
-      if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches && !compactViewport.matches) {
         const revealObserver = new IntersectionObserver(entries => {
           entries.forEach(entry => {
             if (entry.isIntersecting) {
